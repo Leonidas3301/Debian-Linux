@@ -3,507 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Descubre Debian, el sistema operativo universal.">
-  <title>Debian — El sistema operativo universal</title>
+  <meta name="theme-color" content="#25213b">
+  <meta name="description" content="Emulador visual de un escritorio Debian ejecutado en el navegador.">
+  <title>Debian Desktop — Emulador</title>
   <style>
-    :root {
-      --burgundy: #a80030;
-      --dark-burgundy: #77001f;
-      --pink: #d70751;
-      --cream: #f7f3f4;
-      --ink: #252525;
-      --muted: #686868;
-      --line: #e2dadd;
-      --white: #ffffff;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      color: var(--ink);
-      background: var(--white);
-      line-height: 1.6;
-    }
-
-    a { color: var(--burgundy); }
-
-    .topbar {
-      background: #4b0018;
-      color: #fff;
-      font-size: 0.78rem;
-    }
-
-    .topbar-inner,
-    .nav-inner,
-    .hero-inner,
-    .main,
-    .footer-inner {
-      max-width: 1180px;
-      margin: auto;
-      padding-inline: 24px;
-    }
-
-    .topbar-inner {
-      display: flex;
-      justify-content: flex-end;
-      gap: 22px;
-      height: 36px;
-      align-items: center;
-    }
-
-    .topbar a { color: #fff; text-decoration: none; }
-
-    header {
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .nav-inner {
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 30px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--burgundy);
-      text-decoration: none;
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -1.5px;
-    }
-
-    .spiral {
-      width: 52px;
-      height: 52px;
-      display: block;
-    }
-
-    nav { display: flex; gap: 26px; }
-
-    nav a {
-      text-decoration: none;
-      color: #333;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    nav a:hover { color: var(--burgundy); }
-
-    .menu-button {
-      display: none;
-      border: 0;
-      background: none;
-      color: var(--burgundy);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    .hero {
-      background:
-        radial-gradient(circle at 82% 50%, rgba(215,7,81,0.13), transparent 19%),
-        linear-gradient(125deg, #faf7f8 0%, #fff 58%, #f5ecef 100%);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-inner {
-      min-height: 430px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      align-items: center;
-      gap: 50px;
-    }
-
-    .hero h1 {
-      margin: 0 0 14px;
-      color: var(--burgundy);
-      font-size: clamp(3rem, 7vw, 5.4rem);
-      line-height: 0.95;
-      letter-spacing: -4px;
-    }
-
-    .hero h2 {
-      margin: 0 0 20px;
-      font-size: clamp(1.35rem, 3vw, 2.15rem);
-      font-weight: 400;
-      color: #333;
-    }
-
-    .hero p {
-      max-width: 650px;
-      font-size: 1.05rem;
-      color: var(--muted);
-    }
-
-    .hero-emblem {
-      display: grid;
-      place-items: center;
-    }
-
-    .hero-emblem .spiral {
-      width: 260px;
-      height: 260px;
-      filter: drop-shadow(0 18px 24px rgba(168,0,48,0.12));
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 10px 20px;
-      border: 2px solid var(--burgundy);
-      border-radius: 3px;
-      background: var(--burgundy);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      transition: 0.2s;
-    }
-
-    .button:hover { background: var(--dark-burgundy); border-color: var(--dark-burgundy); }
-
-    .button.secondary { background: #fff; color: var(--burgundy); }
-    .button.secondary:hover { background: var(--cream); }
-
-    .main { padding-top: 56px; padding-bottom: 70px; }
-
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .section-title h2 {
-      margin: 0;
-      color: var(--burgundy);
-      font-size: 1.7rem;
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--burgundy);
-      background: #fff;
-      padding: 24px;
-      min-height: 200px;
-      box-shadow: 0 3px 10px rgba(60,20,30,0.04);
-    }
-
-    .card time {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .card h3 { margin: 10px 0 8px; line-height: 1.25; }
-    .card p { margin: 0; color: var(--muted); }
-
-    .features {
-      margin-top: 60px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 44px;
-    }
-
-    .feature-list { display: grid; gap: 16px; }
-
-    .feature {
-      display: grid;
-      grid-template-columns: 54px 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .feature-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: var(--cream);
-      color: var(--burgundy);
-      font-weight: 800;
-      font-size: 1.15rem;
-    }
-
-    .feature h3 { margin: 2px 0 4px; }
-    .feature p { margin: 0; color: var(--muted); }
-
-    .release {
-      background: var(--cream);
-      border: 1px solid var(--line);
-      padding: 30px;
-      border-radius: 4px;
-    }
-
-    .release-badge {
-      display: inline-block;
-      background: var(--burgundy);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 20px;
-    }
-
-    .release h2 {
-      color: var(--burgundy);
-      font-size: 2.3rem;
-      margin: 14px 0 4px;
-    }
-
-    .release code {
-      color: var(--dark-burgundy);
-      background: #eadfe2;
-      padding: 2px 5px;
-    }
-
-    footer {
-      background: #32292c;
-      color: #ddd;
-      padding: 46px 0 28px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr repeat(3, 1fr);
-      gap: 34px;
-    }
-
-    footer h3 { color: #fff; font-size: 0.95rem; }
-    footer p { color: #bbb; }
-
-    footer ul { list-style: none; padding: 0; margin: 0; }
-    footer li { margin: 7px 0; }
-    footer a { color: #e7cbd4; text-decoration: none; }
-
-    .copyright {
-      border-top: 1px solid #55484d;
-      margin-top: 34px;
-      padding-top: 22px;
-      color: #aaa;
-      font-size: 0.78rem;
-    }
-
-    @media (max-width: 850px) {
-      nav {
-        display: none;
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 82px;
-        background: #fff;
-        border-bottom: 1px solid var(--line);
-        padding: 18px 24px;
-        flex-direction: column;
-      }
-      nav.open { display: flex; }
-      .menu-button { display: block; }
-      .hero-inner { grid-template-columns: 1fr; padding-block: 48px; }
-      .hero-emblem { display: none; }
-      .news-grid, .features, .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 560px) {
-      .topbar-inner { display: none; }
-      .nav-inner { height: 70px; }
-      nav { top: 70px; }
-      .brand { font-size: 1.5rem; }
-      .brand .spiral { width: 42px; height: 42px; }
-      .hero h1 { letter-spacing: -2.5px; }
-      .news-grid, .features, .footer-grid { grid-template-columns: 1fr; }
-      .hero-inner { min-height: 390px; }
-    }
+    :root{font-family:Inter,"Segoe UI",Ubuntu,Arial,sans-serif;color:#f7f5fa;background:#25213b;font-synthesis:none;--panel:rgba(25,23,37,.9);--surface:#292735;--surface2:#343241;--accent:#d70751;--text:#f7f5fa;--muted:#b9b6c4;--border:rgba(255,255,255,.12);--shadow:0 22px 65px #0908128c}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:2px solid #ff7ca3;outline-offset:2px}
+    #desktop{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 70% 22%,#db286a 0,#a41e5c 17%,transparent 42%),radial-gradient(ellipse at 27% 82%,#473475 0,#292143 37%,transparent 63%),linear-gradient(135deg,#17182c,#37213e 55%,#7d1749);background-size:cover;background-position:center;transition:background .3s}
+    #desktop:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#ee47812c 50%,transparent 69%);clip-path:polygon(0 100%,38% 0,100% 0,100% 100%);pointer-events:none}
+    .topbar{height:34px;position:absolute;z-index:100;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--panel);box-shadow:0 2px 9px #0003;font-size:13px;backdrop-filter:blur(16px);user-select:none}
+    .top-left,.top-right{height:100%;display:flex;align-items:center;gap:15px}.topbar button{border:0;background:none;padding:4px 8px;border-radius:6px}.topbar button:hover,.topbar button.active{background:#ffffff1a}.activities{font-weight:700}.top-app{color:#e8e5ee}.status{display:flex;gap:10px;align-items:center}.status button{padding:4px 7px}.clock{font-variant-numeric:tabular-nums;font-weight:600;min-width:100px;text-align:center}
+    .dock{position:absolute;z-index:50;left:10px;top:50%;transform:translateY(-50%);padding:8px 6px;border:1px solid #ffffff20;border-radius:16px;background:#211e2cbd;backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:7px;box-shadow:0 7px 28px #0004}.dock button{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;font-size:25px;position:relative;transition:.15s}.dock button:hover{background:#ffffff20;transform:scale(1.09)}.dock button.running:after{content:"";position:absolute;width:4px;height:16px;border-radius:4px;background:#f4f1f8;left:-6px}.dock .divider{height:1px;background:#ffffff2b;margin:1px 5px}
+    .desktop-icons{position:absolute;top:53px;left:84px;display:grid;grid-template-columns:82px;gap:8px}.desktop-icon{width:78px;min-height:75px;border:1px solid transparent;border-radius:8px;background:transparent;color:#fff;text-shadow:0 2px 4px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px}.desktop-icon:hover,.desktop-icon:focus{background:#ffffff1a;border-color:#ffffff20}.desktop-icon span:first-child{font-size:30px;text-shadow:0 3px 8px #0005}.desktop-icon span:last-child{text-align:center}
+    .window{position:absolute;z-index:10;min-width:330px;min-height:220px;width:min(760px,calc(100vw - 130px));height:min(510px,calc(100vh - 100px));left:50%;top:50%;transform:translate(-50%,-48%);overflow:hidden;display:flex;flex-direction:column;border:1px solid #ffffff20;border-radius:10px;background:#292735;color:var(--text);box-shadow:var(--shadow);resize:both}.window.hidden{display:none}.window.maximized{resize:none;left:8px!important;top:42px!important;transform:none!important;width:calc(100vw - 16px)!important;height:calc(100vh - 50px)!important;border-radius:8px}.titlebar{height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;position:relative;background:#302e3c;border-bottom:1px solid #ffffff12;cursor:grab;user-select:none}.titlebar:active{cursor:grabbing}.title{font-size:13px;font-weight:650}.win-controls{position:absolute;right:9px;display:flex;gap:7px}.win-controls button{border:0;width:23px;height:23px;border-radius:50%;font-size:12px;background:#4b4857;display:grid;place-items:center;padding:0}.win-controls button:hover{filter:brightness(1.25)}.win-controls .close{background:#e65363}.window-body{flex:1;min-height:0;overflow:auto;background:#292735}.toolbar{height:47px;display:flex;align-items:center;gap:9px;padding:0 13px;background:#343241;border-bottom:1px solid var(--border)}.toolbar button,.tool-button{border:1px solid var(--border);border-radius:6px;background:#ffffff0b;padding:6px 10px}.toolbar button:hover,.tool-button:hover{background:#ffffff1c}.toolbar .path{color:#f0edf5;font-size:13px;flex:1}.files-layout{height:100%;display:grid;grid-template-columns:155px 1fr}.sidebar{padding:13px 8px;border-right:1px solid var(--border);background:#302e3c}.side-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:6px;font-size:13px;color:#e5e2eb;cursor:pointer}.side-item:hover,.side-item.selected{background:#ffffff18}.file-content{padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));align-content:start;gap:10px}.file-item{height:92px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:12px;text-align:center;cursor:pointer}.file-item:hover{background:#ffffff12}.file-item .emoji{font-size:34px}
+    .terminal{height:100%;background:#15151b;color:#eee;font:13px/1.6 "Ubuntu Mono",Consolas,monospace;padding:13px;display:flex;flex-direction:column}.terminal-output{overflow:auto;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.term-line{color:#e5e3eb}.term-line .prompt{color:#7ed69c}.term-line .cmd{color:#fff}.terminal-form{display:flex;gap:7px;align-items:center}.terminal-form .prompt{color:#7ed69c;white-space:nowrap}.terminal-input{flex:1;min-width:20px;background:none;border:0;outline:0;color:#fff;font:inherit}.terminal-input:focus{outline:none}
+    .settings{padding:23px;max-width:760px;margin:auto}.settings h2{margin:0 0 18px;font-size:22px}.setting-row{padding:16px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:18px}.setting-row strong{display:block;font-size:14px}.setting-row small{color:var(--muted)}.switch{appearance:none;width:40px;height:23px;border-radius:14px;background:#575463;position:relative;transition:.2s;flex:0 0 auto}.switch:after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}.switch:checked{background:#d70751}.switch:checked:after{left:20px}.wallpapers{display:flex;gap:10px;margin-top:12px}.wallpaper{width:68px;height:48px;border:2px solid transparent;border-radius:7px}.wallpaper.selected{border-color:white}.wallpaper:nth-child(1){background:linear-gradient(135deg,#30234c,#bd1e5d)}.wallpaper:nth-child(2){background:linear-gradient(135deg,#0d6678,#4b2774)}.wallpaper:nth-child(3){background:linear-gradient(135deg,#242424,#686868)}
+    .browser{height:100%;display:flex;flex-direction:column;background:#f4f3f5;color:#25232a}.browserbar{height:48px;background:#e4e2e8;display:flex;align-items:center;gap:8px;padding:0 12px}.browserbar button{border:0;background:#ffffff80;border-radius:6px;padding:6px 10px;color:#292633}.address{flex:1;border:1px solid #d2ced8;border-radius:18px;padding:7px 14px;background:#fff;color:#5a5661;font-size:13px}.browser-page{overflow:auto;flex:1;padding:30px;color:#292633}.browser-page h1{font-size:27px}.browser-page p{max-width:600px;color:#625e69}.browser-page .tile{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin:10px;padding:14px;border:1px solid #ddd;border-radius:8px;width:110px;color:#3a3541}.browser-page .tile b{font-size:25px}
+    .appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:15px;padding:24px}.app-card{display:flex;align-items:center;flex-direction:column;gap:8px;border:1px solid transparent;border-radius:10px;padding:15px 7px;background:transparent}.app-card:hover{background:#ffffff12;border-color:#ffffff15}.app-card span{font-size:35px}.app-card small{color:var(--muted)}
+    .notes{width:100%;height:100%;border:0;resize:none;background:#fffdf0;color:#252525;padding:22px;font:15px/1.7 "Segoe UI",sans-serif;outline:0}.about{padding:35px;text-align:center}.about .logo{font-size:64px}.about h1{margin:8px 0}.about p{color:var(--muted)}.about .badge{display:inline-block;background:#d70751;padding:5px 12px;border-radius:20px;font-size:12px}
+    .quick-menu{position:absolute;z-index:120;right:10px;top:40px;width:290px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#2c2938f5;box-shadow:var(--shadow);backdrop-filter:blur(20px)}.quick-menu.hidden{display:none}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick-grid button{padding:12px 8px;border:1px solid var(--border);border-radius:8px;background:#ffffff0c}.quick-grid button:hover{background:#ffffff1b}.quick-menu p{font-size:12px;color:var(--muted);margin:13px 2px 2px}.launcher{position:absolute;z-index:80;inset:34px 0 0;background:#17151dcc;backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center}.launcher.hidden{display:none}.launcher-inner{width:min(700px,90vw);text-align:center}.launcher input{width:min(500px,90%);padding:13px 18px;border:1px solid #ffffff30;border-radius:9px;background:#ffffff17;color:#fff;margin-bottom:20px;font-size:15px}.launcher .appgrid{max-height:65vh;overflow:auto}.toast{position:absolute;z-index:150;left:50%;bottom:28px;transform:translateX(-50%);padding:10px 17px;border-radius:8px;background:#262330f2;box-shadow:var(--shadow);font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.calendar{position:absolute;z-index:110;right:110px;top:40px;width:260px;padding:17px;border-radius:10px;background:#2c2938;box-shadow:var(--shadow)}.calendar.hidden{display:none}.calendar h3{margin:0 0 12px;text-align:center}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}.calendar-grid span{padding:5px 0}.calendar-grid .today{background:#d70751;border-radius:50%}
+    @media(max-width:650px){.dock{left:50%;top:auto;bottom:7px;transform:translateX(-50%);flex-direction:row}.dock button{width:42px;height:42px;font-size:22px}.dock .divider{width:1px;height:30px;margin:5px 1px}.desktop-icons{left:10px;top:45px}.window{left:4px!important;top:43px!important;transform:none!important;width:calc(100vw - 8px)!important;height:calc(100vh - 105px)!important;min-width:0;resize:none}.window.maximized{height:calc(100vh - 50px)!important}.files-layout{grid-template-columns:115px 1fr}.file-content{padding:10px;grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}.top-left{gap:4px}.activities{font-size:12px}.top-app{display:none}.clock{min-width:auto}.status{gap:2px}.titlebar{height:39px;flex-basis:39px}.quick-menu{right:7px;top:39px}.calendar{right:5px;top:39px}}
   </style>
 </head>
 <body>
+<div id="desktop" aria-label="Escritorio Debian">
   <div class="topbar">
-    <div class="topbar-inner">
-      <a href="#software">Software</a>
-      <a href="#comunidad">Comunidad</a>
-      <a href="#documentacion">Documentación</a>
-      <a href="#ayuda">Ayuda</a>
-    </div>
+    <div class="top-left"><button class="activities" id="activities">Actividades</button><span class="top-app" id="topApp">Escritorio</span></div>
+    <button class="clock" id="clock" aria-label="Abrir calendario"></button>
+    <div class="top-right status"><button id="sound" aria-label="Sonido">◖))</button><button id="network" aria-label="Red">◉</button><button id="power" aria-label="Estado de batería">▰</button><button id="quickToggle" aria-label="Ajustes rápidos">▾</button></div>
   </div>
-
-  <header>
-    <div class="nav-inner">
-      <a class="brand" href="#" aria-label="Debian inicio">
-        <svg class="spiral" viewBox="0 0 100 100" role="img" aria-label="Espiral inspirada en Debian">
-          <circle cx="50" cy="50" r="48" fill="#a80030"/>
-          <path d="M73 28c-12-9-31-9-42 1-11 11-12 29-2 42 10 13 29 16 43 7-11 3-23-2-29-12-8-13-3-31 10-38 11-6 25-3 32 7-5-12-15-18-27-18-17 0-31 14-31 31 0 20 16 36 36 36 14 0 26-8 32-19-7 19-27 29-47 24-22-6-35-29-29-51 7-24 32-38 56-31 13 4 23 13 29 24-10-19-32-30-54-25-24 5-40 28-35 52 5 24 28 40 52 35 21-4 36-23 36-44" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
-        </svg>
-        <span>Debian</span>
-      </a>
-      <button class="menu-button" aria-label="Abrir menú" aria-expanded="false">☰</button>
-      <nav>
-        <a href="#descubrir">Descubrir</a>
-        <a href="#descargar">Descargar</a>
-        <a href="#comunidad">Comunidad</a>
-        <a href="#documentacion">Documentación</a>
-        <a href="#soporte">Soporte</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="descubrir">
-      <div class="hero-inner">
-        <div>
-          <h1>Debian</h1>
-          <h2>El sistema operativo universal</h2>
-          <p>Debian es un sistema operativo libre desarrollado por miles de voluntarios de todo el mundo, creado para funcionar en equipos personales, servidores y plataformas de gran escala.</p>
-          <div class="buttons">
-            <a class="button" href="#descargar">Descargar Debian</a>
-            <a class="button secondary" href="#documentacion">Leer la documentación</a>
-          </div>
-        </div>
-        <div class="hero-emblem" aria-hidden="true">
-          <svg class="spiral" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="48" fill="#a80030"/>
-            <path d="M73 28c-12-9-31-9-42 1-11 11-12 29-2 42 10 13 29 16 43 7-11 3-23-2-29-12-8-13-3-31 10-38 11-6 25-3 32 7-5-12-15-18-27-18-17 0-31 14-31 31 0 20 16 36 36 36 14 0 26-8 32-19-7 19-27 29-47 24-22-6-35-29-29-51 7-24 32-38 56-31 13 4 23 13 29 24-10-19-32-30-54-25-24 5-40 28-35 52 5 24 28 40 52 35 21-4 36-23 36-44" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <div class="main">
-      <section>
-        <div class="section-title">
-          <h2>Noticias destacadas</h2>
-          <a href="#noticias">Todas las noticias →</a>
-        </div>
-        <div class="news-grid">
-          <article class="card">
-            <time>28 de agosto de 2025</time>
-            <h3>Debian 13 “Trixie” publicada</h3>
-            <p>La nueva edición estable incorpora más de 14.000 paquetes nuevos y mejoras en seguridad, rendimiento y soporte de hardware.</p>
-          </article>
-          <article class="card">
-            <time>Comunidad</time>
-            <h3>Colabora con el Proyecto Debian</h3>
-            <p>Ayuda como desarrollador, traductor, escritor técnico, probador o miembro de equipos administrativos.</p>
-          </article>
-          <article class="card">
-            <time>Actualización</time>
-            <h3>Soporte ampliado y mayor seguridad</h3>
-            <p>Debian incluye ciclos de soporte predecibles y herramientas oficiales para mantener tus sistemas al día.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="features" id="software">
-        <div>
-          <div class="section-title"><h2>¿Por qué Debian?</h2></div>
-          <div class="feature-list">
-            <div class="feature">
-              <div class="feature-icon">L</div>
-              <div><h3>Software libre</h3><p>Construido bajo los principios del software libre y distribuido sin coste.</p></div>
-            </div>
-            <div class="feature">
-              <div class="feature-icon">♢</div>
-              <div><h3>Estable y fiable</h3><p>Probado cuidadosamente antes de entrar en las versiones estables.</p></div>
-            </div>
-            <div class="feature">
-              <div class="feature-icon">∞</div>
-              <div><h3>Compatible</h3><p>Disponible para numerosas arquitecturas y una gran variedad de dispositivos.</p></div>
-            </div>
-          </div>
-        </div>
-
-        <aside class="release" id="descargar">
-          <span class="release-badge">Última versión estable</span>
-          <h2>Debian 13</h2>
-          <p><strong>Nombre en clave:</strong> <code>Trixie</code></p>
-          <p>Instálalo en un ordenador, servidor o máquina virtual. Descarga una imagen oficial, utiliza una instalación por red o elige una distribución derivada.</p>
-          <div class="buttons">
-            <a class="button" href="https://www.debian.org/distrib/" target="_blank" rel="noopener">Obtener Debian</a>
-          </div>
-        </aside>
-      </section>
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div>
-          <h3>Debian</h3>
-          <p>El sistema operativo universal, desarrollado por la comunidad para la comunidad.</p>
-        </div>
-        <div id="comunidad">
-          <h3>Comunidad</h3>
-          <ul>
-            <li><a href="https://www.debian.org/devel/" target="_blank" rel="noopener">Desarrollo</a></li>
-            <li><a href="https://www.debian.org/News/" target="_blank" rel="noopener">Noticias</a></li>
-            <li><a href="https://www.debian.org/MailingLists/" target="_blank" rel="noopener">Listas de correo</a></li>
-          </ul>
-        </div>
-        <div id="documentacion">
-          <h3>Documentación</h3>
-          <ul>
-            <li><a href="https://www.debian.org/releases/stable/" target="_blank" rel="noopener">Notas de publicación</a></li>
-            <li><a href="https://www.debian.org/doc/manuals/debian-reference/" target="_blank" rel="noopener">Guías</a></li>
-            <li><a href="https://wiki.debian.org/" target="_blank" rel="noopener">Wiki</a></li>
-          </ul>
-        </div>
-        <div id="soporte">
-          <h3>Soporte</h3>
-          <ul>
-            <li><a href="https://www.debian.org/support" target="_blank" rel="noopener">Obtener ayuda</a></li>
-            <li><a href="https://www.debian.org/security/" target="_blank" rel="noopener">Seguridad</a></li>
-            <li><a href="https://www.debian.org/contact" target="_blank" rel="noopener">Contacto</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="copyright">
-        Página de demostración independiente inspirada en la identidad visual de Debian. © 2026.<br>
-        Debian y sus marcas son propiedad de Software in the Public Interest, Inc.
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const button = document.querySelector('.menu-button');
-    const nav = document.querySelector('nav');
-
-    button.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      button.setAttribute('aria-expanded', String(open));
-    });
-
-    nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('open');
-        button.setAttribute('aria-expanded', 'false');
-      });
-    });
-  </script>
+  <div class="desktop-icons">
+    <button class="desktop-icon" data-app="files"><span>🏠</span><span>Carpeta personal</span></button>
+    <button class="desktop-icon" data-app="trash"><span>🗑️</span><span>Papelera</span></button>
+  </div>
+  <aside class="dock" aria-label="Favoritos">
+    <button data-app="browser" title="Navegador">🌐</button><button data-app="files" title="Archivos">📁</button><button data-app="terminal" title="Terminal">⌨️</button><button data-app="settings" title="Configuración">⚙️</button><button data-app="store" title="Centro de software">🛍️</button><div class="divider"></div><button id="showApps" title="Mostrar aplicaciones">▦</button>
+  </aside>
+  <div id="windows"></div>
+  <div class="quick-menu hidden" id="quickMenu"><div class="quick-grid"><button id="wifiToggle">◉　Wi-Fi</button><button id="btToggle">ᛒ　Bluetooth</button><button id="darkToggle">☾　Modo oscuro</button><button id="airToggle">✈　Avión</button></div><p>Conectado · Batería 100%</p><button class="tool-button" style="width:100%;margin-top:10px" data-app="settings">⚙　Abrir configuración</button></div>
+  <div class="calendar hidden" id="calendar"></div>
+  <div class="launcher hidden" id="launcher"><div class="launcher-inner"><input id="searchApps" placeholder="Buscar aplicaciones…" aria-label="Buscar aplicaciones"><div class="appgrid" id="appGrid"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+(() => {
+  const desktop=document.querySelector('#desktop'), windowsRoot=document.querySelector('#windows');
+  const apps=[
+    {id:'browser',name:'Web',icon:'🌐',desc:'Navegador web'},
+    {id:'files',name:'Archivos',icon:'📁',desc:'Explora tus archivos'},
+    {id:'terminal',name:'Terminal',icon:'⌨️',desc:'Consola simulada'},
+    {id:'settings',name:'Configuración',icon:'⚙️',desc:'Personaliza el escritorio'},
+    {id:'store',name:'Software',icon:'🛍️',desc:'Centro de software'},
+    {id:'notes',name:'Notas',icon:'📝',desc:'Editor de texto'},
+    {id:'calculator',name:'Calculadora',icon:'🧮',desc:'Calculadora básica'},
+    {id:'about',name:'Acerca de Debian',icon:'🔴',desc:'Información del sistema'},
+    {id:'trash',name:'Papelera',icon:'🗑️',desc:'Elementos eliminados'}
+  ];
+  let z=10, active='';
+  const toast=(message)=>{const t=document.querySelector('#toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2300)};
+  const safe=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const setTop=(name)=>{document.querySelector('#topApp').textContent=name||'Escritorio'};
+  function updateClock(){const d=new Date();document.querySelector('#clock').textContent=d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});}
+  updateClock();setInterval(updateClock,15000);
+  function windowBody(id){
+    if(id==='files'||id==='trash') return `<div class="files-layout"><aside class="sidebar"><div class="side-item selected" data-folder="Inicio">🏠　Inicio</div><div class="side-item" data-folder="Documentos">📄　Documentos</div><div class="side-item" data-folder="Descargas">⬇️　Descargas</div><div class="side-item" data-folder="Música">🎵　Música</div><div class="side-item" data-folder="Imágenes">🖼️　Imágenes</div><div class="side-item" data-folder="Papelera">🗑️　Papelera</div><div class="side-item" data-folder="Otros lugares">💻　Otros lugares</div></aside><section style="display:flex;flex-direction:column;min-width:0"><div class="toolbar"><button data-back>←</button><button data-forward>→</button><span class="path">Inicio</span><button data-new-folder>＋ Nueva carpeta</button><button title="Buscar">⌕</button></div><div class="file-content"></div></section></div>`;
+    if(id==='terminal')return `<div class="terminal"><div class="terminal-output"></div><form class="terminal-form"><span class="prompt">debian@trixie:~$</span><input class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Comando"></form></div>`;
+    if(id==='settings')return `<div class="settings"><h2>Configuración</h2><div class="setting-row"><div><strong>Wi-Fi</strong><small>Conectado a Red doméstica</small></div><input class="switch" type="checkbox" checked data-setting="wifi"></div><div class="setting-row"><div><strong>Bluetooth</strong><small>Conecta dispositivos inalámbricos</small></div><input class="switch" type="checkbox" data-setting="bluetooth"></div><div class="setting-row"><div><strong>Sonido</strong><small>Volumen del sistema</small></div><input type="range" min="0" max="100" value="65" aria-label="Volumen"></div><div class="setting-row"><div><strong>Apariencia</strong><small>Fondo de escritorio</small><div class="wallpapers"><button class="wallpaper selected" data-wall="0" aria-label="Fondo ciruela"></button><button class="wallpaper" data-wall="1" aria-label="Fondo océano"></button><button class="wallpaper" data-wall="2" aria-label="Fondo gris"></button></div></div></div><div class="setting-row"><div><strong>Acerca de</strong><small>Debian GNU/Linux 13 · Trixie</small></div><button class="tool-button" data-app="about">Ver detalles</button></div></div>`;
+    if(id==='browser')return `<div class="browser"><div class="browserbar"><button data-browser-back>←</button><button data-browser-forward>→</button><button data-browser-home>⌂</button><div class="address" contenteditable="true" role="textbox" aria-label="Dirección web">debian://inicio</div><button data-browser-go>↵</button></div><div class="browser-page"><h1>¡Bienvenido a Debian!</h1><p>Este navegador forma parte de una simulación local. No se conecta a Internet, pero puedes explorar los accesos rápidos.</p><div class="tile" data-url="debian.org"><b>🔴</b>Debian</div><div class="tile" data-url="wiki.debian.org"><b>📚</b>Wiki Debian</div><div class="tile" data-url="packages.debian.org"><b>📦</b>Paquetes</div><div class="tile" data-url="help.debian.org"><b>❔</b>Ayuda</div><p class="browser-msg">Selecciona un acceso rápido para visitar una página de demostración.</p></div></div>`;
+    if(id==='store')return `<div style="padding:25px"><div style="display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0">Explorar software</h2><small style="color:var(--muted)">Aplicaciones disponibles en este escritorio simulado</small></div><span>🛍️</span></div><div class="appgrid">${apps.filter(a=>!['store','about','trash'].includes(a.id)).map(a=>`<button class="app-card" data-app="${a.id}"><span>${a.icon}</span><b>${a.name}</b><small>${a.desc}</small></button>`).join('')}</div><p style="color:var(--muted);font-size:12px">La instalación y las actualizaciones son una demostración; no se modifica el sistema real.</p></div>`;
+    if(id==='notes')return `<textarea class="notes" placeholder="Escribe tus notas…" aria-label="Notas"></textarea>`;
+    if(id==='calculator')return `<div style="max-width:330px;margin:25px auto;padding:18px;background:#343241;border-radius:12px"><input class="calc-display" value="0" aria-label="Pantalla de la calculadora" readonly style="width:100%;height:58px;text-align:right;font-size:28px;background:#25232f;color:#fff;border:0;border-radius:7px;padding:8px;margin-bottom:12px"><div class="calc-keys" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','=','⌫'].map(k=>`<button class="tool-button calc-key" style="height:48px;font-size:17px" data-key="${k}">${k}</button>`).join('')}</div></div>`;
+    if(id==='about')return `<div class="about"><div class="logo">🔴</div><h1>Debian GNU/Linux</h1><span class="badge">Versión 13 · Trixie</span><p>Emulador de escritorio en el navegador</p><p>Una experiencia interactiva de demostración.<br>Las aplicaciones y el terminal son simulados y no acceden al sistema operativo.</p><p style="font-size:12px">Debian es una marca de Software in the Public Interest, Inc.</p></div>`;
+    return `<div class="files-layout"><aside class="sidebar"><div class="side-item selected">🗑️　Papelera</div></aside><div style="padding:40px;text-align:center;color:var(--muted)"><div style="font-size:48px">🗑️</div><h3>La papelera está vacía</h3><p>Los elementos que elimines aparecerán aquí.</p></div></div>`;
+  }
+  function populateFiles(win,id){const area=win.querySelector('.file-content');if(!area)return;const folder=win.querySelector('.path');const current=folder?.textContent||'Inicio';let items=[];if(current==='Inicio')items=[['📁','Documentos'],['📁','Descargas'],['📁','Música'],['📁','Imágenes'],['💻','Sistema de archivos'],['📝','Notas.txt'],['🖼️','Fondo.png'],['📦','Paquetes']];else if(current==='Descargas')items=[['📦','debian-13.iso'],['📄','guía-de-instalación.pdf']];else if(current==='Documentos')items=[['📄','Bienvenido.txt'],['📄','Notas.txt']];else if(current==='Música')items=[['🎵','Sin archivos']];else if(current==='Imágenes')items=[['🖼️','Fondo.png']];else items=[['💻','Disco local'],['🌐','Red']];area.innerHTML=items.map(([ico,name])=>`<button class="file-item" data-file="${safe(name)}"><span class="emoji">${ico}</span><span>${safe(name)}</span></button>`).join('');}
+  function terminalInit(win){const out=win.querySelector('.terminal-output');out.innerHTML='<div>Debian GNU/Linux 13 (trixie) — Terminal de demostración</div><div>Escribe <b>help</b> para ver los comandos disponibles. No se ejecutan comandos reales.</div><br>';const input=win.querySelector('.terminal-input');win.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const cmd=input.value.trim();if(!cmd)return;const line=document.createElement('div');line.className='term-line';line.innerHTML='<span class="prompt">debian@trixie:~$</span> <span class="cmd">'+safe(cmd)+'</span>';out.append(line);const response=document.createElement('div');response.textContent=runCommand(cmd,out);if(response.textContent)out.append(response);input.value='';out.scrollTop=out.scrollHeight;});}
+  function runCommand(raw,out){const [cmd,...args]=raw.split(/\s+/);const rest=args.join(' ');switch(cmd){case'help':return 'Comandos disponibles: help, ls, pwd, whoami, uname -a, date, clear, echo, neofetch, apt, cat, history, exit';case'ls':return 'Desktop  Documentos  Descargas  Imágenes  Música  Vídeos';case'pwd':return '/home/debian';case'whoami':return 'debian';case'uname':return args.includes('-a')?'Linux debian 6.12.0-amd64 #1 SMP Debian 6.12.XX x86_64 GNU/Linux':'Linux';case'date':return new Date().toString();case'echo':return rest;case'neofetch':return '      .--.       debian@trixie\n     |o_o |      OS: Debian GNU/Linux 13 (trixie)\n     |:_/ |      Kernel: 6.12.0-amd64 (simulado)\n    //   \\ \\     Shell: bash 5.2 (simulado)\n   (|     | )    Terminal: Debian Web Emulator\n  /\'\\_   _/`\\';case'apt':return 'apt: gestor de paquetes simulado. No se realizan instalaciones ni cambios en el sistema.';case'cat':return args[0]==='Bienvenido.txt'?'Bienvenido al escritorio Debian simulado.':`cat: ${rest||'archivo'}: No existe ese archivo en la demostración.`;case'history':return '1  help\n2  ls\n3  neofetch';case'clear':out.innerHTML='';return '';case'exit':return 'Este terminal es una simulación; puedes cerrar la ventana con ×.';default:return `${cmd}: comando no disponible en el terminal simulado. Escribe help.`;}}
+  function openApp(id){if(id==='')return;let win=document.querySelector(`.window[data-id="${id}"]`);if(win){win.classList.remove('hidden');win.style.zIndex=++z;active=id;setTop(apps.find(a=>a.id===id)?.name||'Papelera');return;}const app=apps.find(a=>a.id===id);if(!app)return;win=document.createElement('section');win.className='window';win.dataset.id=id;win.style.zIndex=++z;win.innerHTML=`<div class="titlebar"><span class="title">${app.name}</span><div class="win-controls"><button data-min title="Minimizar">−</button><button data-max title="Maximizar">□</button><button class="close" data-close title="Cerrar">×</button></div></div><div class="window-body">${windowBody(id)}</div>`;windowsRoot.append(win);active=id;setTop(app.name);document.querySelectorAll('.dock [data-app]').forEach(b=>b.classList.toggle('running',b.dataset.app===id));if(id==='terminal')terminalInit(win);if(id==='files'||id==='trash')populateFiles(win,id);win.addEventListener('pointerdown',()=>{win.style.zIndex=++z;active=id;setTop(app.name)});}
+  document.addEventListener('click',e=>{
+    const appButton=e.target.closest('[data-app]');if(appButton){openApp(appButton.dataset.app);document.querySelector('#launcher').classList.add('hidden');document.querySelector('#quickMenu').classList.add('hidden');return;}
+    const win=e.target.closest('.window');
+    if(e.target.closest('[data-close]')){win.remove();setTop('Escritorio');document.querySelectorAll('.dock [data-app]').forEach(b=>b.classList.toggle('running',!!document.querySelector(`.window[data-id="${b.dataset.app}"]`)));return;}
+    if(e.target.closest('[data-min]')){win.classList.add('hidden');setTop('Escritorio');return;}
+    if(e.target.closest('[data-max]')){win.classList.toggle('maximized');return;}
+    if(e.target.closest('[data-folder]')){const name=e.target.closest('[data-folder]').dataset.folder;win.querySelectorAll('[data-folder]').forEach(x=>x.classList.toggle('selected',x.dataset.folder===name));win.querySelector('.path').textContent=name;populateFiles(win,win.dataset.id);return;}
+    if(e.target.closest('[data-new-folder]')){toast('Carpeta nueva creada (demostración)');return;}
+    if(e.target.closest('[data-file]')){const filename=e.target.closest('[data-file]').dataset.file;if(filename.includes('.txt')){openApp('notes');toast('Abriendo '+filename)}else toast(filename);return;}
+    if(e.target.closest('[data-wall]')){const n=Number(e.target.closest('[data-wall]').dataset.wall);const wallpapers=['radial-gradient(ellipse at 70% 22%,#db286a 0,#a41e5c 17%,transparent 42%),radial-gradient(ellipse at 27% 82%,#473475 0,#292143 37%,transparent 63%),linear-gradient(135deg,#17182c,#37213e 55%,#7d1749)','radial-gradient(ellipse at 70% 25%,#28a8ad,transparent 38%),linear-gradient(135deg,#083749,#32245e 65%,#142a3a)','radial-gradient(ellipse at 75% 22%,#777,transparent 40%),linear-gradient(135deg,#222,#444 55%,#181818)'];desktop.style.background=wallpapers[n];document.querySelectorAll('[data-wall]').forEach(x=>x.classList.toggle('selected',x.dataset.wall===String(n)));toast('Fondo de escritorio actualizado');return;}
+    if(e.target.closest('[data-browser-home]')){win.querySelector('.address').textContent='debian://inicio';win.querySelector('.browser-page h1').textContent='¡Bienvenido a Debian!';win.querySelector('.browser-msg').textContent='Selecciona un acceso rápido para visitar una página de demostración.';return;}
+    if(e.target.closest('[data-browser-go]')){const address=win.querySelector('.address').textContent.trim();win.querySelector('.browser-page h1').textContent=address||'Página de demostración';win.querySelector('.browser-msg').textContent='Vista local de demostración — no hay conexión a Internet.';return;}
+    if(e.target.closest('[data-url]')){const url=e.target.closest('[data-url]').dataset.url;win.querySelector('.address').textContent='https://'+url;win.querySelector('.browser-page h1').textContent=url;win.querySelector('.browser-msg').textContent='Vista local de demostración — no hay conexión a Internet.';return;}
+    const key=e.target.closest('[data-key]');if(key){const display=win.querySelector('.calc-display');const k=key.dataset.key;let val=display.value;if(k==='C')val='0';else if(k==='⌫')val=val.length>1?val.slice(0,-1):'0';else if(k==='='){try{const expr=val.replaceAll('×','*').replaceAll('÷','/').replaceAll('−','-').replace(/[^0-9+*/().% -]/g,'');val=String(Function('"use strict";return ('+expr+')')());}catch{val='Error'}}else if(k==='±')val=String(-Number(val));else if(/^[0-9.]$/.test(k))val=val==='0'?k:val+k;else val+=k;display.value=val;return;}
+    if(e.target.closest('#activities')||e.target.closest('#showApps')){document.querySelector('#launcher').classList.toggle('hidden');document.querySelector('#quickMenu').classList.add('hidden');document.querySelector('#searchApps').focus();return;}
+    if(e.target.closest('#quickToggle')){document.querySelector('#quickMenu').classList.toggle('hidden');document.querySelector('#calendar').classList.add('hidden');return;}
+    if(e.target.closest('#clock')){document.querySelector('#calendar').classList.toggle('hidden');document.querySelector('#quickMenu').classList.add('hidden');return;}
+    if(e.target.closest('#sound')){toast('Volumen del sistema: 65%');return;}if(e.target.closest('#network')){toast('Conectado a Red doméstica');return;}if(e.target.closest('#power')){toast('Batería: 100%');return;}
+    if(e.target.closest('#wifiToggle')||e.target.closest('#btToggle')||e.target.closest('#darkToggle')||e.target.closest('#airToggle')){const b=e.target.closest('button');b.classList.toggle('active');toast(b.textContent.trim()+' actualizado');return;}
+    if(e.target.closest('[data-browser-back]')||e.target.closest('[data-browser-forward]')){toast('Historial de navegación simulado');return;}
+  });
+  document.querySelector('#appGrid').innerHTML=apps.map(a=>`<button class="app-card" data-app="${a.id}"><span>${a.icon}</span><b>${a.name}</b><small>${a.desc}</small></button>`).join('');
+  document.querySelector('#searchApps').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('es');document.querySelectorAll('#appGrid .app-card').forEach(card=>card.style.display=card.textContent.toLocaleLowerCase('es').includes(q)?'flex':'none');});
+  document.querySelector('#calendar').innerHTML=(()=>{const d=new Date(),first=new Date(d.getFullYear(),d.getMonth(),1).getDay(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();let cells=['L','M','X','J','V','S','D'].map(x=>`<span style="color:var(--muted)">${x}</span>`).join('');const offset=(first+6)%7;for(let i=0;i<offset;i++)cells+='<span></span>';for(let i=1;i<=days;i++)cells+=`<span class="${i===d.getDate()?'today':''}">${i}</span>`;return `<h3>${d.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</h3><div class="calendar-grid">${cells}</div>`})();
+  // Permite arrastrar las ventanas por su barra de título; en móvil se mantienen acopladas.
+  document.addEventListener('pointerdown',e=>{const bar=e.target.closest('.titlebar');if(!bar||e.target.closest('button')||window.innerWidth<650)return;const w=bar.closest('.window');if(w.classList.contains('maximized'))return;const rect=w.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;w.style.transform='none';w.style.left=rect.left+'px';w.style.top=rect.top+'px';const move=ev=>{w.style.left=Math.max(0,Math.min(innerWidth-w.offsetWidth,rect.left+ev.clientX-sx))+'px';w.style.top=Math.max(34,Math.min(innerHeight-80,rect.top+ev.clientY-sy))+'px'};const up=()=>{document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',up)};document.addEventListener('pointermove',move);document.addEventListener('pointerup',up);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('#launcher').classList.add('hidden');document.querySelector('#quickMenu').classList.add('hidden');document.querySelector('#calendar').classList.add('hidden');}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='l'){e.preventDefault();document.querySelector('#launcher').classList.remove('hidden');document.querySelector('#searchApps').focus();}});
+})();
+</script>
 </body>
 </html>
