@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre Debian, el sistema operativo universal.">
+  <title>Debian — El sistema operativo universal</title>
+  <style>
+    :root {
+      --burgundy: #a80030;
+      --dark-burgundy: #77001f;
+      --pink: #d70751;
+      --cream: #f7f3f4;
+      --ink: #252525;
+      --muted: #686868;
+      --line: #e2dadd;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { color: var(--burgundy); }
+
+    .topbar {
+      background: #4b0018;
+      color: #fff;
+      font-size: 0.78rem;
+    }
+
+    .topbar-inner,
+    .nav-inner,
+    .hero-inner,
+    .main,
+    .footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding-inline: 24px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: flex-end;
+      gap: 22px;
+      height: 36px;
+      align-items: center;
+    }
+
+    .topbar a { color: #fff; text-decoration: none; }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--burgundy);
+      text-decoration: none;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+    }
+
+    .spiral {
+      width: 52px;
+      height: 52px;
+      display: block;
+    }
+
+    nav { display: flex; gap: 26px; }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    nav a:hover { color: var(--burgundy); }
+
+    .menu-button {
+      display: none;
+      border: 0;
+      background: none;
+      color: var(--burgundy);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 82% 50%, rgba(215,7,81,0.13), transparent 19%),
+        linear-gradient(125deg, #faf7f8 0%, #fff 58%, #f5ecef 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      min-height: 430px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      color: var(--burgundy);
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: -4px;
+    }
+
+    .hero h2 {
+      margin: 0 0 20px;
+      font-size: clamp(1.35rem, 3vw, 2.15rem);
+      font-weight: 400;
+      color: #333;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .hero-emblem {
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-emblem .spiral {
+      width: 260px;
+      height: 260px;
+      filter: drop-shadow(0 18px 24px rgba(168,0,48,0.12));
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 20px;
+      border: 2px solid var(--burgundy);
+      border-radius: 3px;
+      background: var(--burgundy);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .button:hover { background: var(--dark-burgundy); border-color: var(--dark-burgundy); }
+
+    .button.secondary { background: #fff; color: var(--burgundy); }
+    .button.secondary:hover { background: var(--cream); }
+
+    .main { padding-top: 56px; padding-bottom: 70px; }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      color: var(--burgundy);
+      font-size: 1.7rem;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--burgundy);
+      background: #fff;
+      padding: 24px;
+      min-height: 200px;
+      box-shadow: 0 3px 10px rgba(60,20,30,0.04);
+    }
+
+    .card time {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card h3 { margin: 10px 0 8px; line-height: 1.25; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .features {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+    }
+
+    .feature-list { display: grid; gap: 16px; }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      color: var(--burgundy);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .feature h3 { margin: 2px 0 4px; }
+    .feature p { margin: 0; color: var(--muted); }
+
+    .release {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      padding: 30px;
+      border-radius: 4px;
+    }
+
+    .release-badge {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 20px;
+    }
+
+    .release h2 {
+      color: var(--burgundy);
+      font-size: 2.3rem;
+      margin: 14px 0 4px;
+    }
+
+    .release code {
+      color: var(--dark-burgundy);
+      background: #eadfe2;
+      padding: 2px 5px;
+    }
+
+    footer {
+      background: #32292c;
+      color: #ddd;
+      padding: 46px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 34px;
+    }
+
+    footer h3 { color: #fff; font-size: 0.95rem; }
+    footer p { color: #bbb; }
+
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin: 7px 0; }
+    footer a { color: #e7cbd4; text-decoration: none; }
+
+    .copyright {
+      border-top: 1px solid #55484d;
+      margin-top: 34px;
+      padding-top: 22px;
+      color: #aaa;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 850px) {
+      nav {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 82px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 18px 24px;
+        flex-direction: column;
+      }
+      nav.open { display: flex; }
+      .menu-button { display: block; }
+      .hero-inner { grid-template-columns: 1fr; padding-block: 48px; }
+      .hero-emblem { display: none; }
+      .news-grid, .features, .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner { display: none; }
+      .nav-inner { height: 70px; }
+      nav { top: 70px; }
+      .brand { font-size: 1.5rem; }
+      .brand .spiral { width: 42px; height: 42px; }
+      .hero h1 { letter-spacing: -2.5px; }
+      .news-grid, .features, .footer-grid { grid-template-columns: 1fr; }
+      .hero-inner { min-height: 390px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a href="#software">Software</a>
+      <a href="#comunidad">Comunidad</a>
+      <a href="#documentacion">Documentación</a>
+      <a href="#ayuda">Ayuda</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#" aria-label="Debian inicio">
+        <svg class="spiral" viewBox="0 0 100 100" role="img" aria-label="Espiral inspirada en Debian">
+          <circle cx="50" cy="50" r="48" fill="#a80030"/>
+          <path d="M73 28c-12-9-31-9-42 1-11 11-12 29-2 42 10 13 29 16 43 7-11 3-23-2-29-12-8-13-3-31 10-38 11-6 25-3 32 7-5-12-15-18-27-18-17 0-31 14-31 31 0 20 16 36 36 36 14 0 26-8 32-19-7 19-27 29-47 24-22-6-35-29-29-51 7-24 32-38 56-31 13 4 23 13 29 24-10-19-32-30-54-25-24 5-40 28-35 52 5 24 28 40 52 35 21-4 36-23 36-44" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        <span>Debian</span>
+      </a>
+      <button class="menu-button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav>
+        <a href="#descubrir">Descubrir</a>
+        <a href="#descargar">Descargar</a>
+        <a href="#comunidad">Comunidad</a>
+        <a href="#documentacion">Documentación</a>
+        <a href="#soporte">Soporte</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="descubrir">
+      <div class="hero-inner">
+        <div>
+          <h1>Debian</h1>
+          <h2>El sistema operativo universal</h2>
+          <p>Debian es un sistema operativo libre desarrollado por miles de voluntarios de todo el mundo, creado para funcionar en equipos personales, servidores y plataformas de gran escala.</p>
+          <div class="buttons">
+            <a class="button" href="#descargar">Descargar Debian</a>
+            <a class="button secondary" href="#documentacion">Leer la documentación</a>
+          </div>
+        </div>
+        <div class="hero-emblem" aria-hidden="true">
+          <svg class="spiral" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="48" fill="#a80030"/>
+            <path d="M73 28c-12-9-31-9-42 1-11 11-12 29-2 42 10 13 29 16 43 7-11 3-23-2-29-12-8-13-3-31 10-38 11-6 25-3 32 7-5-12-15-18-27-18-17 0-31 14-31 31 0 20 16 36 36 36 14 0 26-8 32-19-7 19-27 29-47 24-22-6-35-29-29-51 7-24 32-38 56-31 13 4 23 13 29 24-10-19-32-30-54-25-24 5-40 28-35 52 5 24 28 40 52 35 21-4 36-23 36-44" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="main">
+      <section>
+        <div class="section-title">
+          <h2>Noticias destacadas</h2>
+          <a href="#noticias">Todas las noticias →</a>
+        </div>
+        <div class="news-grid">
+          <article class="card">
+            <time>28 de agosto de 2025</time>
+            <h3>Debian 13 “Trixie” publicada</h3>
+            <p>La nueva edición estable incorpora más de 14.000 paquetes nuevos y mejoras en seguridad, rendimiento y soporte de hardware.</p>
+          </article>
+          <article class="card">
+            <time>Comunidad</time>
+            <h3>Colabora con el Proyecto Debian</h3>
+            <p>Ayuda como desarrollador, traductor, escritor técnico, probador o miembro de equipos administrativos.</p>
+          </article>
+          <article class="card">
+            <time>Actualización</time>
+            <h3>Soporte ampliado y mayor seguridad</h3>
+            <p>Debian incluye ciclos de soporte predecibles y herramientas oficiales para mantener tus sistemas al día.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="features" id="software">
+        <div>
+          <div class="section-title"><h2>¿Por qué Debian?</h2></div>
+          <div class="feature-list">
+            <div class="feature">
+              <div class="feature-icon">L</div>
+              <div><h3>Software libre</h3><p>Construido bajo los principios del software libre y distribuido sin coste.</p></div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">♢</div>
+              <div><h3>Estable y fiable</h3><p>Probado cuidadosamente antes de entrar en las versiones estables.</p></div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">∞</div>
+              <div><h3>Compatible</h3><p>Disponible para numerosas arquitecturas y una gran variedad de dispositivos.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="release" id="descargar">
+          <span class="release-badge">Última versión estable</span>
+          <h2>Debian 13</h2>
+          <p><strong>Nombre en clave:</strong> <code>Trixie</code></p>
+          <p>Instálalo en un ordenador, servidor o máquina virtual. Descarga una imagen oficial, utiliza una instalación por red o elige una distribución derivada.</p>
+          <div class="buttons">
+            <a class="button" href="https://www.debian.org/distrib/" target="_blank" rel="noopener">Obtener Debian</a>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h3>Debian</h3>
+          <p>El sistema operativo universal, desarrollado por la comunidad para la comunidad.</p>
+        </div>
+        <div id="comunidad">
+          <h3>Comunidad</h3>
+          <ul>
+            <li><a href="https://www.debian.org/devel/" target="_blank" rel="noopener">Desarrollo</a></li>
+            <li><a href="https://www.debian.org/News/" target="_blank" rel="noopener">Noticias</a></li>
+            <li><a href="https://www.debian.org/MailingLists/" target="_blank" rel="noopener">Listas de correo</a></li>
+          </ul>
+        </div>
+        <div id="documentacion">
+          <h3>Documentación</h3>
+          <ul>
+            <li><a href="https://www.debian.org/releases/stable/" target="_blank" rel="noopener">Notas de publicación</a></li>
+            <li><a href="https://www.debian.org/doc/manuals/debian-reference/" target="_blank" rel="noopener">Guías</a></li>
+            <li><a href="https://wiki.debian.org/" target="_blank" rel="noopener">Wiki</a></li>
+          </ul>
+        </div>
+        <div id="soporte">
+          <h3>Soporte</h3>
+          <ul>
+            <li><a href="https://www.debian.org/support" target="_blank" rel="noopener">Obtener ayuda</a></li>
+            <li><a href="https://www.debian.org/security/" target="_blank" rel="noopener">Seguridad</a></li>
+            <li><a href="https://www.debian.org/contact" target="_blank" rel="noopener">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        Página de demostración independiente inspirada en la identidad visual de Debian. © 2026.<br>
+        Debian y sus marcas son propiedad de Software in the Public Interest, Inc.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const button = document.querySelector('.menu-button');
+    const nav = document.querySelector('nav');
+
+    button.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
